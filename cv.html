@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Academic CV of Savitra Roy, pre-doctoral fellow at IIT Bombay.">
+  <meta name="theme-color" content="#f6f7f1">
+  <title>CV | Savitra Roy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html">Savitra Roy</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#updates">Updates</a>
+        <a class="nav-cv" href="cv.html" aria-current="page">CV</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap cv-layout" id="main">
+    <h1>Savitra Roy</h1>
+    <p class="hero-lead">Academic CV</p>
+    <ul class="profile-links" aria-label="Profiles and contact">
+      <li><a href="mailto:roysavitra@gmail.com">roysavitra@gmail.com</a></li>
+      <li><a href="https://scholar.google.com/citations?user=-HwxdOwAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://github.com/savitra-roy">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/savitra-roy-313380201/">LinkedIn</a></li>
+    </ul>
+    <button type="button" class="button print-button" id="print-cv" hidden>Print or save as PDF</button>
+
+    <section aria-labelledby="cv-education">
+      <h2 id="cv-education">Education</h2>
+      <h3>BITS Pilani, Hyderabad Campus</h3>
+      <p class="cv-detail">B.E. in Mechanical Engineering, Minor in Data Science · 2022–2026</p>
+      <p>Thesis on multimodal foundation models for remote sensing, advised by Dr. Biplab Banerjee at IIT Bombay.</p>
+    </section>
+    <section aria-labelledby="cv-experience">
+      <h2 id="cv-experience">Research experience</h2>
+      <ul class="cv-list">
+        <li>
+          <h3>Pre-doctoral Fellow · IIT Bombay</h3>
+          <p class="cv-detail">Nov 2026–present · Advisor: Dr. Biplab Banerjee</p>
+          <p>Studying representation learning and temporal modeling for anomaly detection in long-form video.</p>
+        </li>
+        <li>
+          <h3>Research Assistant · IIT Bombay</h3>
+          <p class="cv-detail">Jun–Nov 2026 · Advisor: Dr. Biplab Banerjee</p>
+          <p>Developed Common–Residual Targets for paired Sentinel-1 and Sentinel-2 imagery. Implemented training, retrieval evaluation, and controlled ablations on BEN-14K.</p>
+        </li>
+        <li>
+          <h3>Bachelor’s Thesis Research · IIT Bombay</h3>
+          <p class="cv-detail">Jan–May 2026 · Advisor: Dr. Biplab Banerjee</p>
+          <p>Contributed to GeoMeld’s aligned remote-sensing dataset and developed a dataset construction pipeline for GeoDisaster.</p>
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="cv-publications">
+      <h2 id="cv-publications">Publications</h2>
+      <ul class="cv-list">
+        <li><a href="https://doi.org/10.1109/LGRS.2026.3754586">Does Supervisory Target Structure Matter for Multimodal Representation Learning?</a><br><strong>S. Roy</strong>, M. Hasan, S. Chaudhuri, B. Banerjee.<br><cite>IEEE Geoscience and Remote Sensing Letters</cite>, 2026 (Early Access).</li>
+        <li><a href="https://arxiv.org/abs/2606.17246">GeoDisaster: Benchmarking Orchestrated Agents for Operational Disaster Geo-Intelligence</a><br>M. Hasan, A. Verma, <strong>S. Roy</strong>, H. Gunduboina, D. Jain, M. H. Khan, S. Chaudhuri, B. Banerjee.<br>British Machine Vision Conference, 2026.</li>
+        <li><a href="https://arxiv.org/abs/2604.10591">GeoMeld: Toward Semantically Grounded Foundation Models for Remote Sensing</a><br>M. Hasan, M. A. Hossain, <strong>S. Roy</strong>, S. Bhowmik, A. V. Patel, M. Singha, S. Chaudhuri, M. H. Khan, B. Banerjee.<br>CVPR MORSE Workshop, 2026.</li>
+      </ul>
+    </section>
+    <section aria-labelledby="cv-projects">
+      <h2 id="cv-projects">Undergraduate projects</h2>
+      <ul class="cv-list">
+        <li><h3>Blackbuck behavior classification from aerial video</h3><p>Trained a temporal classifier to distinguish fighting and mating from tracks and tested for shortcuts based on static features.</p></li>
+        <li><h3>GD&amp;T extraction from 2D engineering drawings</h3><p>Developed a detection and vision-language pipeline to extract drawing annotations as structured JSON. <a href="https://github.com/savitra-roy/GD-T-dimension-Extraction">Project code</a></p></li>
+        <li><h3>Image-based weld quality classification</h3><p>Constructed a weld-quality dataset from video and investigated feature-based classification and data augmentation.</p></li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    const printButton = document.querySelector('#print-cv');
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
