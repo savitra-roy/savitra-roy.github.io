@@ -6,6 +6,7 @@
   <meta name="description" content="Savitra Roy, pre-doctoral fellow at IIT Bombay. Research on multimodal representation learning, predictive learning, and video understanding.">
   <meta name="theme-color" content="#f6f7f1">
   <title>Savitra Roy | Research</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,9 +17,12 @@
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="#research">Research</a>
+        <a href="#education">Background</a>
+        <a href="#projects">Projects</a>
         <a href="#updates">Updates</a>
         <a class="nav-cv" href="cv.html">CV</a>
       </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden></button>
     </div>
   </header>
 
@@ -85,6 +89,74 @@
           <p>In my work on radar and optical imagery, modality-specific supervision improved training, yet removing those components at inference barely changed retrieval performance. I’m interested in using predictive learning to capture complementary information and in evaluating learned representations more directly than downstream task scores alone allow.</p>
           <p>My current work explores how temporal representations can help identify unusual events in long videos.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="education" aria-labelledby="education-title">
+      <div class="section-heading"><h2 id="education-title">Education &amp; research experience</h2></div>
+      <div class="background-grid">
+        <article class="education-card" aria-labelledby="degree-title">
+          <p class="eyebrow">Oct 2022–Jul 2026</p>
+          <h3 id="degree-title">BITS Pilani, Hyderabad Campus</h3>
+          <p class="degree">B.E. in Mechanical Engineering<br>Minor in Data Science</p>
+          <p>My coursework included machine learning, deep learning, probability and statistics, and applied statistical methods. I completed my bachelor’s thesis at IIT Bombay with Dr. Biplab Banerjee.</p>
+        </article>
+        <ol class="experience-list" aria-label="Research appointments at IIT Bombay">
+          <li>
+            <p class="eyebrow">Nov 2026–present · IIT Bombay</p>
+            <h3>Pre-doctoral Fellow</h3>
+            <p class="advisor">Advised by Dr. Biplab Banerjee</p>
+            <p>I study temporal representations for detecting unusual events in long videos. I’m also reviewing how existing datasets and evaluation protocols measure progress on the problem.</p>
+          </li>
+          <li>
+            <p class="eyebrow">Jun–Nov 2026 · IIT Bombay</p>
+            <h3>Research Assistant</h3>
+            <p class="advisor">Advised by Dr. Biplab Banerjee</p>
+            <p>I developed Common–Residual Target decomposition for paired Sentinel-1 radar and Sentinel-2 optical imagery. I implemented model training, ran retrieval evaluations, and used controlled ablations to test how the supervisory targets affected retrieval.</p>
+          </li>
+          <li>
+            <p class="eyebrow">Jan–May 2026 · IIT Bombay</p>
+            <h3>Bachelor’s Thesis</h3>
+            <p class="advisor">Advised by Dr. Biplab Banerjee</p>
+            <p>My thesis focused on multimodal foundation models for remote sensing. For <a href="https://arxiv.org/abs/2604.10591">GeoMeld</a>, I contributed to raster generation, cross-sensor alignment, and sampling across biomes. For <a href="https://arxiv.org/abs/2606.17246">GeoDisaster</a>, I developed a dataset construction pipeline that other contributors used to prepare their subsets of the benchmark.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">Undergraduate projects</h2>
+        <p class="section-context">BITS Pilani, Hyderabad Campus</p>
+      </div>
+      <div class="project-list">
+        <article class="project">
+          <div>
+            <p class="eyebrow">Aug–Dec 2025</p>
+            <h3>Blackbuck behavior from aerial video</h3>
+            <p class="advisor">Advised by Dr. Akansha Rathore</p>
+          </div>
+          <p>I annotated behavior and trained an LSTM on animal tracks to distinguish fighting from mating. I investigated whether the model relied on static cues and reached about 87% validation accuracy after refining the model with relative spatial features.</p>
+        </article>
+        <article class="project">
+          <div>
+            <p class="eyebrow">Aug–Dec 2025</p>
+            <h3>GD&amp;T extraction from engineering drawings</h3>
+            <p class="advisor">Advised by Dr. Kurra Suresh</p>
+          </div>
+          <div>
+            <p>I built an annotated dataset and trained YOLO detectors to locate dimensions, feature control frames, and datum references. I then built a vision-language pipeline that combined full-drawing context with local crops to extract structured JSON.</p>
+            <p class="project-link"><a href="https://github.com/savitra-roy/GD-T-dimension-Extraction">Project code</a></p>
+          </div>
+        </article>
+        <article class="project">
+          <div>
+            <p class="eyebrow">Jan–May 2025</p>
+            <h3>Image-based weld quality classification</h3>
+            <p class="advisor">Advised by Dr. Kundan Kumar Singh</p>
+          </div>
+          <p>I built a dataset from video frames of wire arc additive manufacturing and tested augmentation and feature-based classification for weld quality. The small dataset and uncontrolled recording conditions limited what I could conclude.</p>
+        </article>
       </div>
     </section>
 

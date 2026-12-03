@@ -6,6 +6,7 @@
   <meta name="description" content="Academic CV of Savitra Roy, pre-doctoral fellow at IIT Bombay.">
   <meta name="theme-color" content="#f6f7f1">
   <title>CV | Savitra Roy</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,9 +17,12 @@
       <nav aria-label="Main navigation">
         <a href="index.html#work">Work</a>
         <a href="index.html#research">Research</a>
+        <a href="index.html#education">Background</a>
+        <a href="index.html#projects">Projects</a>
         <a href="index.html#updates">Updates</a>
         <a class="nav-cv" href="cv.html" aria-current="page">CV</a>
       </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden></button>
     </div>
   </header>
   <main class="wrap cv-layout" id="main">
@@ -35,7 +39,7 @@
     <section aria-labelledby="cv-education">
       <h2 id="cv-education">Education</h2>
       <h3>BITS Pilani, Hyderabad Campus</h3>
-      <p class="cv-detail">B.E. in Mechanical Engineering, Minor in Data Science · 2022–2026</p>
+      <p class="cv-detail">B.E. in Mechanical Engineering, Minor in Data Science · Oct 2022–Jul 2026</p>
       <p>Thesis on multimodal foundation models for remote sensing, advised by Dr. Biplab Banerjee at IIT Bombay.</p>
     </section>
     <section aria-labelledby="cv-experience">
@@ -69,9 +73,21 @@
     <section aria-labelledby="cv-projects">
       <h2 id="cv-projects">Undergraduate projects</h2>
       <ul class="cv-list">
-        <li><h3>Blackbuck behavior classification from aerial video</h3><p>Trained a temporal classifier to distinguish fighting and mating from tracks and tested for shortcuts based on static features.</p></li>
-        <li><h3>GD&amp;T extraction from 2D engineering drawings</h3><p>Developed a detection and vision-language pipeline to extract drawing annotations as structured JSON. <a href="https://github.com/savitra-roy/GD-T-dimension-Extraction">Project code</a></p></li>
-        <li><h3>Image-based weld quality classification</h3><p>Constructed a weld-quality dataset from video and investigated feature-based classification and data augmentation.</p></li>
+        <li>
+          <h3>Blackbuck behavior classification from aerial video</h3>
+          <p class="cv-detail">Aug–Dec 2025 · Advised by Dr. Akansha Rathore</p>
+          <p>Trained a temporal classifier to distinguish fighting and mating from tracks and tested for shortcuts based on static features.</p>
+        </li>
+        <li>
+          <h3>GD&amp;T extraction from 2D engineering drawings</h3>
+          <p class="cv-detail">Aug–Dec 2025 · Advised by Dr. Kurra Suresh</p>
+          <p>Developed a detection and vision-language pipeline to extract drawing annotations as structured JSON. <a href="https://github.com/savitra-roy/GD-T-dimension-Extraction">Project code</a></p>
+        </li>
+        <li>
+          <h3>Image-based weld quality classification</h3>
+          <p class="cv-detail">Jan–May 2025 · Advised by Dr. Kundan Kumar Singh</p>
+          <p>Constructed a weld-quality dataset from video and investigated feature-based classification and data augmentation.</p>
+        </li>
       </ul>
     </section>
   </main>
