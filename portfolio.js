@@ -1,7 +1,9 @@
 (() => {
   const root = document.documentElement;
   const views = [...document.querySelectorAll('[data-view]')];
-  const links = [...document.querySelectorAll('[data-section-nav] a')];
+  const nav = document.querySelector('[data-section-nav]');
+  const links = [...nav.querySelectorAll('a')];
+  const indicator = nav.querySelector('.nav-indicator');
   const readerToggle = document.querySelector('[data-reader-toggle]');
   const sensorImage = document.querySelector('[data-sensor-image]');
   const sensorControl = document.querySelector('.sensor-control');
@@ -14,6 +16,14 @@
     reader = window.localStorage.getItem(readerKey) === 'true';
   } catch {
     // Reader view is still available when storage is disabled.
+  }
+
+  function positionIndicator() {
+    const currentLink = nav.querySelector('[aria-current="location"]');
+    indicator.style.setProperty('--indicator-x', `${currentLink.offsetLeft}px`);
+    indicator.style.setProperty('--indicator-y', `${currentLink.offsetTop}px`);
+    indicator.style.setProperty('--indicator-width', `${currentLink.offsetWidth}px`);
+    indicator.style.setProperty('--indicator-height', `${currentLink.offsetHeight}px`);
   }
 
   function showLocation({ scroll = true } = {}) {
@@ -30,6 +40,7 @@
       if (link.hash === '#' + activeView.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    positionIndicator();
 
     if (!scroll || fragment === 'main') return;
     if (reader) (nextView ? target : activeView).scrollIntoView();
@@ -48,6 +59,8 @@
   sensorRange.addEventListener('input', updateComparison);
   readerToggle.hidden = false;
   showLocation({ scroll: !!window.location.hash });
+  indicator.hidden = false;
+  new ResizeObserver(positionIndicator).observe(nav);
   root.classList.add('portfolio-ready');
   window.addEventListener('hashchange', () => showLocation());
   readerToggle.addEventListener('click', () => {

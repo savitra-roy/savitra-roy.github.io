@@ -56,11 +56,15 @@ button { font: inherit; }
 .identity p { margin-top: .5rem; color: var(--muted); line-height: 1.4; font-size: .9rem; }
 .identity p span { display: block; }
 
-.site-nav { display: grid; gap: .23rem; margin-block: 2.15rem 2rem; }
+.site-nav { position: relative; isolation: isolate; display: grid; gap: .23rem; margin-block: 2.15rem 2rem; }
 .site-nav a { position: relative; display: block; padding: .55rem .75rem; border-radius: .5rem; color: var(--muted); font-size: .93rem; font-weight: 630; line-height: 1.4; text-decoration: none; }
 .site-nav a:hover { color: var(--ink); background: var(--page); }
 .site-nav [aria-current="location"] { color: var(--accent); background: var(--tint); }
 .site-nav [aria-current="location"]::before { content: ""; position: absolute; inset: .55rem auto .55rem .18rem; width: 2px; border-radius: 1rem; background: var(--accent); }
+.nav-indicator { position: absolute; z-index: -1; top: 0; left: 0; width: var(--indicator-width); height: var(--indicator-height); transform: translate(var(--indicator-x), var(--indicator-y)); border-radius: .5rem; background: var(--tint); pointer-events: none; }
+.nav-indicator::before { content: ""; position: absolute; inset: .55rem auto .55rem .18rem; width: 2px; border-radius: 1rem; background: var(--accent); }
+.portfolio-ready .site-nav [aria-current="location"] { background: transparent; }
+.portfolio-ready .site-nav [aria-current="location"]::before { content: none; }
 .sidebar-footer { margin-top: auto; }
 .display-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
 
@@ -210,11 +214,31 @@ h3 { color: var(--ink); font-size: clamp(1.12rem, 2.1vw, 1.42rem); font-weight: 
   .portfolio-ready:not(.reader-view) .view:not(.hero):not([hidden]) {
     animation: view-in .34s cubic-bezier(.2, .65, .35, 1) both;
   }
+  .portfolio-ready:not(.reader-view) .view:not([hidden]) :is(.paper, .project, .timeline li, .education-card, .experience-list li, .research-panel) {
+    animation: card-arrive .56s cubic-bezier(.2, .65, .35, 1) var(--card-delay, .1s) both;
+  }
+  :is(.entry-list, .project-list, .timeline, .experience-list) > :nth-child(2) { --card-delay: .2s; }
+  :is(.entry-list, .project-list, .timeline, .experience-list) > :nth-child(3) { --card-delay: .3s; }
   .portfolio-ready:not(.reader-view) .hero:not([hidden]) .hero-figure {
     animation: view-in .48s cubic-bezier(.2, .65, .35, 1) both;
   }
-  .portfolio-ready:not(.reader-view) .hero:not([hidden]) .hero-copy {
-    animation: view-in .48s cubic-bezier(.2, .65, .35, 1) .07s both;
+  .portfolio-ready:not(.reader-view) .hero:not([hidden]) .hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: conic-gradient(transparent 0deg 276deg, #8cf5d925 311deg, #9affdf76 350deg, #c2ffeee0 359deg, transparent 360deg);
+    animation: sensor-sweep 1.65s cubic-bezier(.22, .63, .4, 1) .12s both;
+  }
+  .portfolio-ready:not(.reader-view) .hero:not([hidden]) .hero-lead {
+    animation: headline-rise .72s cubic-bezier(.2, .65, .35, 1) .12s both;
+  }
+  .portfolio-ready:not(.reader-view) .hero:not([hidden]) :is(.bio, .hero-links) {
+    animation: view-in .48s cubic-bezier(.2, .65, .35, 1) .33s both;
+  }
+  .portfolio-ready .nav-indicator {
+    transition: transform .37s cubic-bezier(.2, .72, .33, 1), width .37s ease, height .37s ease;
   }
   .site-nav a, .control, .button, .paper, .project {
     transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
@@ -228,6 +252,22 @@ h3 { color: var(--ink); font-size: clamp(1.12rem, 2.1vw, 1.42rem); font-weight: 
 @keyframes view-in {
   from { opacity: 0; transform: translateY(.55rem); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes card-arrive {
+  from { opacity: 0; transform: translateY(1.15rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes headline-rise {
+  from { opacity: 0; clip-path: inset(100% 0 0 0); transform: translateY(.65rem); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+
+@keyframes sensor-sweep {
+  0% { opacity: 0; transform: rotate(-100deg); }
+  16%, 77% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(260deg); }
 }
 
 @page { size: A4; margin: 13mm 15mm; }
