@@ -48,6 +48,11 @@ button { font: inherit; }
 .skip-link { position: fixed; z-index: 5; inset: .75rem auto auto .75rem; transform: translateY(-180%); background: var(--surface); padding: .5rem 1rem; }
 .skip-link:focus { transform: none; }
 
+.site-loader { position: fixed; z-index: 4; inset: 0; display: grid; align-content: center; justify-items: center; gap: 1rem; background: var(--page); color: var(--ink); opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-dial { position: relative; overflow: hidden; width: 3.75rem; aspect-ratio: 1; border: 1px solid var(--accent-rim); border-radius: 50%; background: linear-gradient(var(--border), var(--border)) center / 1px 100% no-repeat, linear-gradient(var(--border), var(--border)) center / 100% 1px no-repeat, radial-gradient(circle, var(--accent) 0 2px, transparent 3px 32%, var(--accent-rim) 33% 35%, transparent 36%); }
+.loader-wordmark { font-size: 1.42rem; font-weight: 780; line-height: 1.2; letter-spacing: -.04em; }
+.loader-wordmark span { color: var(--accent); }
+
 .site-shell { display: grid; grid-template-columns: clamp(14rem, 20%, 17.5rem) minmax(0, 1fr); align-items: start; min-height: 100svh; }
 .sidebar { position: sticky; top: 0; z-index: 2; display: flex; flex-direction: column; min-height: 100svh; padding: clamp(2.2rem, 9vh, 6rem) clamp(1.1rem, 2.1vw, 2rem) 1.6rem; background: var(--rail); border-right: 1px solid var(--border); }
 .wordmark { color: var(--ink); font-size: 1.36rem; font-weight: 780; line-height: 1.12; letter-spacing: -.045em; text-decoration: none; }
@@ -211,6 +216,9 @@ h3 { color: var(--ink); font-size: clamp(1.12rem, 2.1vw, 1.42rem); font-weight: 
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .site-loader { transition: opacity .24s ease, visibility 0s linear .24s; }
+  .opening .site-loader { opacity: 1; visibility: visible; pointer-events: auto; transition: none; animation: opening-failsafe .24s ease 1.6s both; }
+  .opening .loader-dial::after { content: ""; position: absolute; inset: 0; background: conic-gradient(transparent 0deg 265deg, var(--tint) 306deg, var(--accent) 359deg, transparent 360deg); opacity: .75; animation: loader-turn .95s linear infinite; }
   .portfolio-ready:not(.reader-view) .view:not(.hero):not([hidden]) {
     animation: view-in .34s cubic-bezier(.2, .65, .35, 1) both;
   }
@@ -247,6 +255,16 @@ h3 { color: var(--ink); font-size: clamp(1.12rem, 2.1vw, 1.42rem); font-weight: 
     .button:hover { transform: translateY(-2px); }
     .paper:hover, .project:hover { border-color: var(--accent-rim); }
   }
+}
+
+@keyframes loader-turn {
+  from { transform: rotate(-90deg); }
+  to { transform: rotate(270deg); }
+}
+
+@keyframes opening-failsafe {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
 }
 
 @keyframes view-in {

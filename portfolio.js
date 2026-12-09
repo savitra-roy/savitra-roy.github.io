@@ -53,6 +53,35 @@
     sensorRange.setAttribute('aria-valuetext', `${100 - radar}% optical, ${radar}% radar`);
   }
 
+  function startEntrance() {
+    if (!root.classList.contains('opening')) {
+      root.classList.add('portfolio-ready');
+      return;
+    }
+
+    const started = performance.now();
+    let readyTimer;
+    const deadline = window.setTimeout(finishOpening, 1400);
+
+    function finishOpening() {
+      window.clearTimeout(deadline);
+      window.clearTimeout(readyTimer);
+      window.removeEventListener('load', onLoad);
+      window.removeEventListener('focusin', finishOpening);
+      root.classList.remove('opening');
+      root.classList.add('portfolio-ready');
+    }
+
+    function onLoad() {
+      const remaining = Math.max(0, 520 - (performance.now() - started));
+      readyTimer = window.setTimeout(finishOpening, remaining);
+    }
+
+    window.addEventListener('focusin', finishOpening, { once: true });
+    if (document.readyState === 'complete') onLoad();
+    else window.addEventListener('load', onLoad, { once: true });
+  }
+
   updateComparison();
   sensorImage.querySelector('.sensor-layers').hidden = false;
   sensorControl.hidden = false;
@@ -61,7 +90,7 @@
   showLocation({ scroll: !!window.location.hash });
   indicator.hidden = false;
   new ResizeObserver(positionIndicator).observe(nav);
-  root.classList.add('portfolio-ready');
+  startEntrance();
   window.addEventListener('hashchange', () => showLocation());
   readerToggle.addEventListener('click', () => {
     reader = !reader;
