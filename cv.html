@@ -4,28 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Academic CV of Savitra Roy, pre-doctoral fellow at IIT Bombay.">
-  <meta name="theme-color" content="#f6f7f1">
+  <meta name="theme-color" content="#f4f7f8">
   <title>CV | Savitra Roy</title>
-  <script src="theme.js"></script>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="theme.js?v=3"></script>
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="index.html">Savitra Roy</a>
-      <nav aria-label="Main navigation">
-        <a href="index.html#work">Work</a>
-        <a href="index.html#research">Research</a>
-        <a href="index.html#education">Background</a>
+    <div class="wrap cv-header">
+      <a class="wordmark" href="index.html#home">Savitra <span>Roy</span></a>
+      <nav class="cv-nav" aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#publications">Publications</a>
         <a href="index.html#projects">Projects</a>
-        <a href="index.html#updates">Updates</a>
-        <a class="nav-cv" href="cv.html" aria-current="page">CV</a>
+        <a href="index.html#news">News</a>
+        <a href="index.html#resume">Résumé</a>
       </nav>
-      <button class="theme-toggle" type="button" data-theme-toggle hidden></button>
+      <button class="control theme-toggle" type="button" data-theme-toggle hidden></button>
     </div>
   </header>
-  <main class="wrap cv-layout" id="main">
+  <main class="wrap cv-layout" id="main" tabindex="-1">
     <h1>Savitra Roy</h1>
     <p class="hero-lead">Academic CV</p>
     <ul class="profile-links" aria-label="Profiles and contact">
@@ -34,12 +33,15 @@
       <li><a href="https://github.com/savitra-roy">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/savitra-roy-313380201/">LinkedIn</a></li>
     </ul>
-    <button type="button" class="button print-button" id="print-cv" hidden>Print or save as PDF</button>
+    <div class="section-actions cv-actions">
+      <a class="button" href="Savitra-Roy-CV.pdf" download>Download CV</a>
+      <button type="button" class="button button-outline print-button" id="print-cv" hidden>Print or save as PDF</button>
+    </div>
 
     <section aria-labelledby="cv-education">
       <h2 id="cv-education">Education</h2>
       <h3>BITS Pilani, Hyderabad Campus</h3>
-      <p class="cv-detail">B.E. in Mechanical Engineering, Minor in Data Science · Oct 2022–Jul 2026</p>
+      <p class="cv-detail">B.E. in Mechanical Engineering, Minor in Data Science · Oct 2022-Jul 2026</p>
       <p>Thesis on multimodal foundation models for remote sensing, advised by Dr. Biplab Banerjee at IIT Bombay.</p>
     </section>
     <section aria-labelledby="cv-experience">
@@ -47,17 +49,17 @@
       <ul class="cv-list">
         <li>
           <h3>Pre-doctoral Fellow · IIT Bombay</h3>
-          <p class="cv-detail">Nov 2026–present · Advisor: Dr. Biplab Banerjee</p>
+          <p class="cv-detail">Nov 2026-present · Advisor: Dr. Biplab Banerjee</p>
           <p>Research on representation learning and temporal modeling for anomaly detection in long-form video.</p>
         </li>
         <li>
           <h3>Research Assistant · IIT Bombay</h3>
-          <p class="cv-detail">Jun–Nov 2026 · Advisor: Dr. Biplab Banerjee</p>
-          <p>Development of Common–Residual Targets for paired Sentinel-1 and Sentinel-2 imagery, with training, retrieval evaluation, and controlled ablations on BEN-14K.</p>
+          <p class="cv-detail">Jun-Nov 2026 · Advisor: Dr. Biplab Banerjee</p>
+          <p>Development of Common-Residual Targets for paired Sentinel-1 and Sentinel-2 imagery, with training, retrieval evaluation, and controlled ablations on BEN-14K.</p>
         </li>
         <li>
           <h3>Bachelor’s Thesis Research · IIT Bombay</h3>
-          <p class="cv-detail">Jan–May 2026 · Advisor: Dr. Biplab Banerjee</p>
+          <p class="cv-detail">Jan-May 2026 · Advisor: Dr. Biplab Banerjee</p>
           <p>Contributions to GeoMeld’s aligned remote-sensing dataset and development of a dataset construction pipeline for GeoDisaster.</p>
         </li>
       </ul>
@@ -75,17 +77,17 @@
       <ul class="cv-list">
         <li>
           <h3>Blackbuck behavior classification from aerial video</h3>
-          <p class="cv-detail">Aug–Dec 2025 · Advised by Dr. Akansha Rathore</p>
+          <p class="cv-detail">Aug-Dec 2025 · Advised by Dr. Akansha Rathore</p>
           <p>A temporal classifier used animal tracks to distinguish fighting from mating. Experiments examined whether it relied on static cues.</p>
         </li>
         <li>
           <h3>GD&amp;T extraction from 2D engineering drawings</h3>
-          <p class="cv-detail">Aug–Dec 2025 · Advised by Dr. Kurra Suresh</p>
+          <p class="cv-detail">Aug-Dec 2025 · Advised by Dr. Kurra Suresh</p>
           <p>A detection and vision-language pipeline extracted drawing annotations as structured JSON. <a href="https://github.com/savitra-roy/GD-T-dimension-Extraction">Project code</a></p>
         </li>
         <li>
           <h3>Image-based weld quality classification</h3>
-          <p class="cv-detail">Jan–May 2025 · Advised by Dr. Kundan Kumar Singh</p>
+          <p class="cv-detail">Jan-May 2025 · Advised by Dr. Kundan Kumar Singh</p>
           <p>A dataset built from video frames supported experiments in feature-based weld quality classification and data augmentation.</p>
         </li>
       </ul>
