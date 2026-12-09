@@ -91,11 +91,19 @@ button { font: inherit; }
 .wrap { width: min(calc(100% - var(--gutter) - var(--gutter)), 980px); margin-inline: auto; }
 .view { min-height: 100svh; padding-block: clamp(2.7rem, 7vh, 5.5rem); }
 .hero { display: grid; justify-items: center; align-content: center; gap: clamp(1.5rem, 3.5vh, 2.05rem); text-align: center; }
-.hero-figure { width: clamp(11.5rem, 24vw, 18.5rem); padding: .35rem; border: 1px solid var(--accent-rim); border-radius: 50%; background: var(--surface); }
-.hero-image { position: relative; overflow: hidden; border-radius: 50%; aspect-ratio: 1; background: var(--tint); }
+.hero-figure { width: clamp(11.5rem, 24vw, 18.5rem); }
+.hero-image { position: relative; overflow: hidden; margin: .35rem; border: 1px solid var(--accent-rim); border-radius: 50%; aspect-ratio: 1; background: var(--tint); box-shadow: 0 0 0 .32rem var(--surface); }
 .hero-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .image-labels { position: absolute; inset: auto 12% 12%; display: flex; justify-content: center; gap: .42rem; }
 .image-labels span { border-radius: .3rem; padding: .15rem .4rem; background: #111c20e8; color: #f4f8f9; font-size: .71rem; font-weight: 720; }
+.sensor-layers, .sensor-layer { position: absolute; inset: 0; pointer-events: none; }
+.sensor-layer { background-image: url("sensor-views.webp"); background-repeat: no-repeat; background-size: 200% auto; }
+.sensor-optical { background-position: left center; }
+.sensor-radar { background-position: right center; clip-path: inset(0 0 0 calc(100% - var(--radar-share, 50%))); }
+.sensor-divider { position: absolute; inset: 0 auto 0 calc(100% - var(--radar-share, 50%)); width: 1px; background: #f4f8f9; box-shadow: 0 0 .3rem #111c2070; }
+.sensor-control { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .55rem; margin: .65rem .2rem 0; color: var(--muted); font-size: .83rem; font-weight: 680; }
+.sensor-control input { width: 100%; min-width: 0; min-height: 2rem; margin: 0; accent-color: var(--accent); cursor: ew-resize; }
+.sensor-control input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .hero h1 { color: var(--accent); font-size: .86rem; font-weight: 780; line-height: 1.3; letter-spacing: .15em; text-transform: uppercase; }
 .hero-lead { max-width: 21ch; margin: .65rem auto 0; color: var(--ink); font-size: clamp(2rem, 4.9vw, 4.35rem); font-weight: 770; line-height: 1.04; letter-spacing: -.055em; text-wrap: balance; }
 .bio { max-width: 60ch; margin: 1.05rem auto 0; color: var(--muted); }
@@ -192,10 +200,34 @@ h3 { color: var(--ink); font-size: clamp(1.12rem, 2.1vw, 1.42rem); font-weight: 
   .cv-header .theme-toggle { grid-area: 1 / 2; }
   .cv-nav { grid-area: 2 / 1 / 3 / -1; justify-self: start; }
   .timeline li { grid-template-columns: 1fr; }
-  .hero-figure { width: min(68%, 13rem); }
+  .hero-figure { width: min(68%, 12rem); }
 }
 @media (max-width: 375px) {
   .appearance-panel { inset-inline-start: auto; inset-inline-end: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-ready:not(.reader-view) .view:not(.hero):not([hidden]) {
+    animation: view-in .34s cubic-bezier(.2, .65, .35, 1) both;
+  }
+  .portfolio-ready:not(.reader-view) .hero:not([hidden]) .hero-figure {
+    animation: view-in .48s cubic-bezier(.2, .65, .35, 1) both;
+  }
+  .portfolio-ready:not(.reader-view) .hero:not([hidden]) .hero-copy {
+    animation: view-in .48s cubic-bezier(.2, .65, .35, 1) .07s both;
+  }
+  .site-nav a, .control, .button, .paper, .project {
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+  }
+  @media (hover: hover) {
+    .button:hover { transform: translateY(-2px); }
+    .paper:hover, .project:hover { border-color: var(--accent-rim); }
+  }
+}
+
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(.55rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @page { size: A4; margin: 13mm 15mm; }

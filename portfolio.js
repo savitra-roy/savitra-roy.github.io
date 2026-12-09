@@ -3,6 +3,9 @@
   const views = [...document.querySelectorAll('[data-view]')];
   const links = [...document.querySelectorAll('[data-section-nav] a')];
   const readerToggle = document.querySelector('[data-reader-toggle]');
+  const sensorImage = document.querySelector('[data-sensor-image]');
+  const sensorControl = document.querySelector('.sensor-control');
+  const sensorRange = sensorControl.querySelector('input');
   const readerKey = 'savitra-roy-reader';
   let reader = false;
   let activeView = views[0];
@@ -33,8 +36,19 @@
     else window.scrollTo(0, 0);
   }
 
+  function updateComparison() {
+    const radar = sensorRange.valueAsNumber;
+    sensorImage.style.setProperty('--radar-share', `${radar}%`);
+    sensorRange.setAttribute('aria-valuetext', `${100 - radar}% optical, ${radar}% radar`);
+  }
+
+  updateComparison();
+  sensorImage.querySelector('.sensor-layers').hidden = false;
+  sensorControl.hidden = false;
+  sensorRange.addEventListener('input', updateComparison);
   readerToggle.hidden = false;
   showLocation({ scroll: !!window.location.hash });
+  root.classList.add('portfolio-ready');
   window.addEventListener('hashchange', () => showLocation());
   readerToggle.addEventListener('click', () => {
     reader = !reader;

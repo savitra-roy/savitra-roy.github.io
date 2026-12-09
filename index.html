@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#f4f7f8">
   <title>Savitra Roy | Research</title>
   <script src="theme.js?v=3"></script>
-  <script src="portfolio.js" defer></script>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="portfolio.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -56,9 +56,20 @@
     <main class="site-content" id="main" tabindex="-1">
       <section class="wrap view hero" id="home" aria-labelledby="name" data-view>
         <figure class="hero-figure">
-          <div class="hero-image">
+          <div class="hero-image" data-sensor-image>
             <img src="sensor-views.webp" alt="Illustrated satellite views of farmland and a river, with optical color on the left and grayscale radar-style texture on the right." width="1200" height="800" fetchpriority="high">
             <div class="image-labels" aria-hidden="true"><span>Optical</span><span>Radar</span></div>
+            <div class="sensor-layers" aria-hidden="true" hidden>
+              <div class="sensor-layer sensor-optical"></div>
+              <div class="sensor-layer sensor-radar"></div>
+              <div class="sensor-divider"></div>
+            </div>
+          </div>
+          <div class="sensor-control" hidden>
+            <span aria-hidden="true">Optical</span>
+            <input type="range" min="0" max="100" step="1" value="50"
+              aria-label="Compare optical and radar views" aria-valuetext="50% optical, 50% radar">
+            <span aria-hidden="true">Radar</span>
           </div>
         </figure>
         <div class="hero-copy">
