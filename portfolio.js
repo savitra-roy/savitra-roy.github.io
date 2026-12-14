@@ -118,7 +118,7 @@
             sourceTileWidth, sourceTileHeight,
             x, y, tileWidth * tileScale + settled * .4, tileHeight * tileScale + settled * .4);
           context.globalAlpha = Math.sin(phase * Math.PI) * .45;
-          context.strokeStyle = '#aaf5ee';
+          context.strokeStyle = '#afcbff';
           context.strokeRect(x, y, tileWidth * tileScale, tileHeight * tileScale);
         }
       }
@@ -129,10 +129,10 @@
       const scanX = (-.12 + progress * 1.24) * width;
       const spread = Math.max(22, width * .15);
       const beam = context.createLinearGradient(scanX - spread, 0, scanX + 4, 0);
-      beam.addColorStop(0, '#58e9de00');
-      beam.addColorStop(.8, '#58e9de28');
-      beam.addColorStop(.97, '#aaf5eea8');
-      beam.addColorStop(1, '#aaf5ee00');
+      beam.addColorStop(0, '#5993ff00');
+      beam.addColorStop(.8, '#5993ff28');
+      beam.addColorStop(.97, '#afcbffa8');
+      beam.addColorStop(1, '#afcbff00');
       context.globalAlpha = Math.sin(Math.PI * progress);
       context.fillStyle = beam;
       context.fillRect(scanX - spread, 0, spread + 4, height);
@@ -193,7 +193,18 @@
   showLocation({ scroll: !!window.location.hash });
   indicator.hidden = false;
   new ResizeObserver(positionIndicator).observe(nav);
+  if (reader) root.classList.remove('opening');
   startEntrance();
+  const appearance = document.querySelector('.appearance');
+  document.addEventListener('click', event => {
+    if (!appearance.contains(event.target)) appearance.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && appearance.open) {
+      appearance.open = false;
+      appearance.querySelector('summary').focus();
+    }
+  });
   window.addEventListener('hashchange', () => showLocation());
   readerToggle.addEventListener('click', () => {
     reader = !reader;
