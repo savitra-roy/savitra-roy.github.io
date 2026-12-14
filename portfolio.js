@@ -5,9 +5,6 @@
   const links = [...nav.querySelectorAll('a')];
   const indicator = nav.querySelector('.nav-indicator');
   const readerToggle = document.querySelector('[data-reader-toggle]');
-  const sensorImage = document.querySelector('[data-sensor-image]');
-  const sensorControl = document.querySelector('.sensor-control');
-  const sensorRange = sensorControl.querySelector('input');
   const readerKey = 'savitra-roy-reader';
   let reader = false;
   let activeView = views[0];
@@ -47,100 +44,36 @@
     else window.scrollTo(0, 0);
   }
 
-  function updateComparison() {
-    const radar = sensorRange.valueAsNumber;
-    sensorImage.style.setProperty('--radar-share', `${radar}%`);
-    sensorRange.setAttribute('aria-valuetext', `${100 - radar}% optical, ${radar}% radar`);
-  }
-
+  // Animated ridgelines echo the terrain on the landing page.
   function animateOpeningMap() {
     const canvas = document.querySelector('.loader-canvas');
-    const context = canvas.getContext('2d');
-    if (!context) return () => {};
-
-    const image = sensorImage.querySelector('img');
-    const columns = 18;
-    const rows = 11;
-    const duration = 1390;
-    let imageStart;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return () => {};
+    const start = performance.now();
     let frame;
-
     function draw(now) {
-      if (!image.complete || !image.naturalWidth) {
-        if (!image.complete) frame = window.requestAnimationFrame(draw);
-        return;
-      }
-      imageStart ??= now;
-      const progress = Math.min(1, (now - imageStart) / duration);
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
-      const scale = Math.min(window.devicePixelRatio || 1, 2);
-      if (canvas.width !== Math.round(width * scale) || canvas.height !== Math.round(height * scale)) {
-        canvas.width = Math.round(width * scale);
-        canvas.height = Math.round(height * scale);
-      }
-      context.setTransform(scale, 0, 0, scale, 0, 0);
-      context.clearRect(0, 0, width, height);
-
-      if (width && height) {
-        drawTiles(width, height, progress);
-        drawScan(width, height, progress);
-      }
-      if (progress < 1) frame = window.requestAnimationFrame(draw);
-    }
-
-    function drawTiles(width, height, progress) {
-      const tileWidth = width / columns;
-      const tileHeight = height / rows;
-      const cover = Math.max(width / image.naturalWidth, height / image.naturalHeight);
-      const sourceWidth = width / cover;
-      const sourceHeight = height / cover;
-      const sourceX = (image.naturalWidth - sourceWidth) / 2;
-      const sourceY = (image.naturalHeight - sourceHeight) / 2;
-      const sourceTileWidth = sourceWidth / columns;
-      const sourceTileHeight = sourceHeight / rows;
-
-      for (let row = 0; row < rows; row++) {
-        for (let column = 0; column < columns; column++) {
-          const ripple = Math.sin((row + 1) * 2.1 + column * 1.7);
-          const delay = (column / (columns - 1)) * .47 + Math.abs(row - 5) * .017 + (ripple + 1) * .044;
-          const phase = Math.max(0, Math.min(1, (progress - delay) / .35));
-          const settled = 1 - (1 - phase) ** 3;
-          if (!settled) continue;
-
-          const travel = 1 - settled;
-          const x = column * tileWidth + tileWidth * travel * (.46 + ripple * .42);
-          const y = row * tileHeight + tileHeight * travel * ((row - 5) / 5);
-          const tileScale = 1 - travel * .31;
-          context.globalAlpha = settled;
-          context.drawImage(image,
-            sourceX + column * sourceTileWidth, sourceY + row * sourceTileHeight,
-            sourceTileWidth, sourceTileHeight,
-            x, y, tileWidth * tileScale + settled * .4, tileHeight * tileScale + settled * .4);
-          context.globalAlpha = Math.sin(phase * Math.PI) * .45;
-          context.strokeStyle = '#afcbff';
-          context.strokeRect(x, y, tileWidth * tileScale, tileHeight * tileScale);
+      const t = Math.min(1, (now-start)/1450);
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      canvas.width = w*2;
+      canvas.height = h*2;
+      ctx.scale(2,2);
+      for (let j=0;j<58;j++) {
+        const v=j/58;
+        ctx.beginPath();
+        for(let i=0;i<=300;i++) {
+          const u=i/300;
+          const phase=Math.max(0,Math.min(1,t*2-u*.65-v*.35));
+          const crest=Math.exp(-12*(u-.56+.17*v)**2);
+          const ridge=.32+.09*Math.sin(23*u+4*v)+.045*Math.sin(55*u-8*v+t)+.024*Math.sin(139*u+5*v);
+          ctx.lineTo(u*w,h*(.54+v*.48-crest*ridge*(1-(1-phase)**3)));
         }
+        ctx.strokeStyle=j===16?'#ff784b':'rgba(146,195,255,'+(.8-.6*v)+')';
+        ctx.stroke();
       }
-      context.globalAlpha = 1;
+      if(t<1) frame=requestAnimationFrame(draw);
     }
-
-    function drawScan(width, height, progress) {
-      const scanX = (-.12 + progress * 1.24) * width;
-      const spread = Math.max(22, width * .15);
-      const beam = context.createLinearGradient(scanX - spread, 0, scanX + 4, 0);
-      beam.addColorStop(0, '#5993ff00');
-      beam.addColorStop(.8, '#5993ff28');
-      beam.addColorStop(.97, '#afcbffa8');
-      beam.addColorStop(1, '#afcbff00');
-      context.globalAlpha = Math.sin(Math.PI * progress);
-      context.fillStyle = beam;
-      context.fillRect(scanX - spread, 0, spread + 4, height);
-      context.globalAlpha = 1;
-    }
-
-    frame = window.requestAnimationFrame(draw);
-    return () => window.cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(draw);
+    return ()=>cancelAnimationFrame(frame);
   }
 
   function startEntrance() {
@@ -185,10 +118,20 @@
     else window.addEventListener('load', onLoad, { once: true });
   }
 
-  updateComparison();
-  sensorImage.querySelector('.sensor-layers').hidden = false;
-  sensorControl.hidden = false;
-  sensorRange.addEventListener('input', updateComparison);
+  const viewer = document.querySelector('.viewer');
+  if (viewer?.showModal) {
+    document.querySelectorAll('.project-photo > a').forEach(link=>{
+      link.addEventListener('click',event=>{
+        if(event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        const img=viewer.querySelector('img');
+        img.src=link.href;
+        img.alt=link.querySelector('img').alt;
+        viewer.showModal();
+      });
+    });
+    viewer.addEventListener('click',event=>{if(event.target===viewer) viewer.close()});
+  }
   readerToggle.hidden = false;
   showLocation({ scroll: !!window.location.hash });
   indicator.hidden = false;

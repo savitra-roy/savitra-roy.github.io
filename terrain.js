@@ -1,13 +1,13 @@
 // Orthographic point-cloud renderer. Build the height field once, then rotate on demand.
 (() => {
-  if (!document.querySelector('.sensor-control:not([hidden])')) return;
   const panel = document.querySelector('.relief');
   const canvas = panel.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx || !window.IntersectionObserver || !window.ResizeObserver) return;
   const slider = panel.querySelector('input');
   const mode = document.querySelector('.mode');
-  const compare = document.querySelector('.compare');
+  let contours = false;
+  const lines = [];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const {sin, cos, exp, PI, floor} = Math;
   const size = navigator.hardwareConcurrency <= 4 || innerWidth < 600 ? 146 : 204;
@@ -42,6 +42,24 @@
       const point={x,y,z};
       points.push(point);
       tones[tone].push(point);
+    }
+    // Interpolate each level crossing on the triangular terrain mesh.
+    function slice(a,b,c) {
+      const low=Math.min(a.z,b.z,c.z), high=Math.max(a.z,b.z,c.z);
+      for(let n=Math.floor(low*27)+1;n<=high*27;n++) {
+        const level=n/27;
+        const edge=(p,q)=>{
+          if((p.z<level)===(q.z<level)) return;
+          const f=(level-p.z)/(q.z-p.z);
+          lines.push([p.x+f*(q.x-p.x),p.y+f*(q.y-p.y),level]);
+        };
+        edge(a,b); edge(b,c); edge(c,a);
+      }
+    }
+    for(let i=1;i<size;i++) for(let j=1;j<size;j++) {
+      const k=i*size+j;
+      slice(points[k],points[k-1],points[k-size]);
+      slice(points[k-1],points[k-size-1],points[k-size]);
     }
     panel.querySelector('.point-count').textContent=points.length.toLocaleString('en-US')+' pts';
   }
@@ -92,7 +110,18 @@
     }
     const dot=Math.max(1.15,w/size*.56);
     ctx.globalAlpha=.88;
-    tones.forEach((group,t)=>{
+    if(contours) {
+      ctx.beginPath();
+      ctx.strokeStyle=colors[19];
+      ctx.lineWidth=.95;
+      for(let i=0;i<lines.length;i++){
+        const [x,y,z]=lines[i];
+        const [u,v]=project(x,y,z*.94*easing);
+        if(i%2) ctx.lineTo(u,v);
+        else ctx.moveTo(u,v);
+      }
+      ctx.stroke();
+    } else tones.forEach((group,t)=>{
       ctx.fillStyle=colors[t];
       for(const p of group) {
         const x=(p.x*c-p.y*s)*k;
@@ -128,9 +157,10 @@
   });
   canvas.addEventListener('pointerleave',()=>{targetTilt=.43;schedule()});
   mode.onclick=()=>{
-    panel.hidden=!panel.hidden;
-    compare.hidden=!panel.hidden;
-    mode.textContent=panel.hidden?'View 3D terrain':'Compare sensors';
+    contours=!contours;
+    mode.textContent=contours?'Show points':'Show contours';
+    canvas.setAttribute('aria-label',contours?'Terrain contours':'Terrain point cloud');
+    panel.querySelector('.point-count').textContent=contours?'Contour map':points.length.toLocaleString('en-US')+' pts';
     schedule();
   };
   const ready = new MutationObserver(() => {
@@ -148,5 +178,5 @@
   }).observe(canvas);
   palette();
   panel.hidden=mode.hidden=false;
-  compare.hidden=true;
+  document.querySelector('.terrain-fallback').hidden=true;
 })();

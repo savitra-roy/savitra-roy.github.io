@@ -12,13 +12,13 @@
     }
   </script>
   <script src="theme.js?v=8"></script>
-  <script src="portfolio.js?v=9" defer></script>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <script src="portfolio.js?v=10" defer></script>
+  <link rel="stylesheet" href="styles.css?v=10">
   <link rel="canonical" href="https://savitra-roy.github.io/">
   <meta property="og:title" content="Savitra Roy — Computer vision research">
   <meta property="og:description" content="Multimodal learning, remote sensing and video understanding at IIT Bombay.">
-  <meta property="og:image" content="https://savitra-roy.github.io/sensor-views.webp">
-  <script src="terrain.js" defer></script>
+  <meta property="og:image" content="https://savitra-roy.github.io/bucktales.png">
+  <script src="terrain.js?v=10" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,39 +67,14 @@
 
     <main class="site-content" id="main" tabindex="-1">
       <section class="wrap view hero" id="home" aria-labelledby="name" data-view>
-        <figure class="hero-figure" aria-label="Interactive terrain and sensor comparison">
+        <figure class="hero-figure" aria-label="Interactive synthetic mountain range">
           <div class="relief" hidden>
             <canvas aria-label="Illustrative mountain terrain rendered as a point cloud"></canvas>
             <span class="plate">01 / Synthetic terrain</span><span class="point-count"></span>
             <label>Rotate <input type="range" min="-180" max="180" value="-32" aria-label="Rotate terrain"></label>
           </div>
-          <div class="compare">
-          <div class="orbit-frame">
-            <svg class="orbits" viewBox="-200 -200 400 400" aria-hidden="true" fill="none" stroke="currentColor">
-              <circle r="167" opacity=".28"/><circle r="181" stroke-dasharray="1 8.477" stroke-width="5" opacity=".42"/>
-              <g transform="rotate(-34)">
-                <ellipse rx="196" ry="136" opacity=".5"/>
-                <g class="satellite"><circle r="12" fill="currentColor" opacity=".14"/><circle r="5" fill="currentColor"/></g>
-              </g>
-              <path d="M-5 -181h10M0 -186v10M-5 181h10M0 176v10M-186 0h10M-181 -5v10M176 0h10M181 -5v10" stroke-width="2"/>
-            </svg>
-          <div class="hero-image" data-sensor-image>
-            <img src="sensor-views.webp" alt="Illustrated satellite views of farmland and a river, with optical color on the left and grayscale radar-style texture on the right." width="1200" height="800" fetchpriority="high">
-            <div class="image-labels" aria-hidden="true"><span>Optical</span><span>Radar</span></div>
-            <div class="sensor-layers" aria-hidden="true" hidden>
-              <div class="sensor-layer sensor-optical"></div>
-              <div class="sensor-layer sensor-radar"></div>
-              <div class="sensor-divider"></div>
-            </div>
-          </div>
-          </div>
-          <div class="sensor-control" hidden>
-            <span aria-hidden="true">Optical</span>
-            <input type="range" min="0" max="100" step="1" value="50"
-              aria-label="Compare optical and radar views" aria-valuetext="50% optical, 50% radar">
-            <span aria-hidden="true">Radar</span>
-          </div>
-        </div><button class="mode" type="button" hidden>Compare sensors</button></figure>
+          <a class="terrain-fallback" href="#projects"><img src="bucktales.png" alt="Explore the blackbuck aerial video project"></a>
+          <button class="mode" type="button" hidden>Show contours</button></figure>
         <div class="hero-copy">
           <p class="location">Pre-doctoral Fellow &nbsp; / &nbsp; IIT Bombay</p>
           <h1 id="name">Savitra <em>Roy</em></h1>
@@ -167,7 +142,11 @@
           <p class="section-context">BITS Pilani, Hyderabad Campus</p>
         </div>
         <div class="project-list">
-          <article class="project"><div class="diagram" aria-hidden="true"><svg viewBox="0 0 320 120" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 94Q100 5 152 60T308 30 M12 34Q80 100 150 81T305 89"/><g class="subject"><circle cx="152" cy="60" r="5"/><circle cx="150" cy="81" r="5"/></g><path stroke-dasharray="3 3" d="M152 60L150 81M12 94L12 34M305 30V89"/></svg></div>
+          <article class="project">
+            <figure class="project-photo">
+              <a href="bucktales.png" aria-label="Enlarge image: BuckTales aerial view showing male and female blackbuck and marked territories"><img loading="lazy" width="1263" height="534" src="bucktales.png" alt="BuckTales aerial view showing male and female blackbuck and marked territories"></a>
+              
+            </figure>
             <div>
               <p class="eyebrow">Aug–Dec 2025</p>
               <h3>Blackbuck behavior from aerial video</h3>
@@ -175,7 +154,11 @@
             </div>
             <p>The goal was to distinguish fighting from mating in aerial video. The project used behavior annotations and animal tracks to train an LSTM. After checking for reliance on static cues, the refined model used relative spatial features and reached about 87% validation accuracy.</p>
           </article>
-          <article class="project"><div class="diagram" aria-hidden="true"><svg viewBox="0 0 320 120" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M30 30H178V48H207V93H30ZM30 23V9M178 23V9M30 16H178M24 62H231M92 40V84"/><circle cx="92" cy="62" r="17"/><g class="subject"><path d="M117 52L147 24H300V50H147V24M173 24V50M263 24V50"/><circle cx="160" cy="37" r="7"/><path d="M184 37H250M275 43L283 30L291 43"/></g></svg></div>
+          <article class="project">
+            <figure class="project-photo">
+              <a href="gdnt.png" aria-label="Enlarge image: Engineering drawing with detected dimensions, datum references and a feature control frame"><img loading="lazy" width="467" height="310" src="gdnt.png" alt="Engineering drawing with detected dimensions, datum references and a feature control frame"></a>
+              
+            </figure>
             <div>
               <p class="eyebrow">Aug–Dec 2025</p>
               <h3>GD&amp;T extraction from engineering drawings</h3>
@@ -186,13 +169,17 @@
               <p class="project-link"><a href="https://github.com/savitra-roy/GD-T-dimension-Extraction">Project code</a></p>
             </div>
           </article>
-          <article class="project"><div class="diagram" aria-hidden="true"><svg viewBox="0 0 320 120" fill="none" stroke="currentColor" stroke-width="1.6"><path transform="translate(16 0)" d="M0 19Q44 60 0 101Q-18 60 0 19Z"/><path transform="translate(31 0)" d="M0 19Q24 60 0 101Q-18 60 0 19Z"/><path transform="translate(46 0)" d="M0 19Q24 60 0 101Q-18 60 0 19Z"/><path transform="translate(61 0)" d="M0 19Q24 60 0 101Q-18 60 0 19Z"/><path transform="translate(76 0)" d="M0 19Q24 60 0 101Q-18 60 0 19Z"/><path transform="translate(91 0)" d="M0 19Q44 60 0 101Q-18 60 0 19Z"/><path transform="translate(106 0)" d="M0 19Q24 60 0 101Q-18 60 0 19Z"/><path transform="translate(121 0)" d="M0 19Q24 60 0 101Q-18 60 0 19Z"/><path transform="translate(136 0)" d="M0 19Q24 60 0 101Q-18 60 0 19Z"/><path transform="translate(151 0)" d="M0 19Q24 60 0 101Q-18 60 0 19Z"/><path transform="translate(166 0)" d="M0 19Q44 60 0 101Q-18 60 0 19Z"/><path transform="translate(181 0)" d="M0 19Q24 60 0 101Q-18 60 0 19Z"/><path transform="translate(196 0)" d="M0 19Q24 60 0 101Q-18 60 0 19Z"/><path transform="translate(211 0)" d="M0 19Q24 60 0 101Q-18 60 0 19Z"/><path transform="translate(226 0)" d="M0 19Q24 60 0 101Q-18 60 0 19Z"/><path transform="translate(241 0)" d="M0 19Q44 60 0 101Q-18 60 0 19Z"/><path transform="translate(256 0)" d="M0 19Q24 60 0 101Q-18 60 0 19Z"/><path transform="translate(271 0)" d="M0 19Q24 60 0 101Q-18 60 0 19Z"/><path transform="translate(286 0)" d="M0 19Q24 60 0 101Q-18 60 0 19Z"/><g class="subject"><path d="M142 10H187V108H142ZM151 59H178M164 46V72"/></g></svg></div>
+          <article class="project">
+            <figure class="project-photo">
+              <a href="welding.jpg" aria-label="Enlarge image: Welder using a gas metal arc torch amid sparks"><img loading="lazy" width="960" height="1084" src="welding.jpg" alt="Welder using a gas metal arc torch amid sparks"></a>
+              <figcaption>Illustrative welding photo · <a href="https://commons.wikimedia.org/wiki/File:GMAW.welding.af.ncs.jpg">William M. Plate Jr. / USAF</a></figcaption>
+            </figure>
             <div>
               <p class="eyebrow">Jan–May 2025</p>
-              <h3>Image-based weld quality classification</h3>
+              <h3>Weld quality classification in WAAM</h3>
               <p class="advisor">Advised by Dr. Kundan Kumar Singh</p>
             </div>
-            <p>This project explored whether weld quality could be classified from wire arc additive manufacturing video. A dataset of video frames supported experiments with data augmentation and feature-based classification. The small dataset and uncontrolled recording conditions limited the conclusions.</p>
+            <p>This project explored whether weld quality could be classified from wire arc additive manufacturing (WAAM) video. A dataset of video frames supported experiments with data augmentation and feature-based classification. The small dataset and uncontrolled recording conditions limited the conclusions.</p>
           </article>
         </div>
       </section>
@@ -251,5 +238,6 @@
           <li><a href="https://www.linkedin.com/in/savitra-roy-313380201/">LinkedIn</a></li>
         </ul></footer>
   </div>
+  <dialog class="viewer" aria-label="Project image"><form method="dialog"><button autofocus>Close ×</button></form><img alt=""></dialog>
 </body>
 </html>
