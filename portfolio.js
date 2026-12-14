@@ -120,11 +120,12 @@
 
   const viewer = document.querySelector('.viewer');
   if (viewer?.showModal) {
-    document.querySelectorAll('.project-photo > a').forEach(link=>{
+    document.querySelectorAll('.project-photo > a, .paper-figure > a').forEach(link=>{
       link.addEventListener('click',event=>{
         if(event.ctrlKey || event.metaKey || event.shiftKey) return;
         event.preventDefault();
         const img=viewer.querySelector('img');
+        viewer.querySelector('a').href=link.href;
         img.src=link.href;
         img.alt=link.querySelector('img').alt;
         viewer.showModal();
