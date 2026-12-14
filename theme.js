@@ -1,7 +1,6 @@
 (() => {
   const storageKey = 'savitra-roy-theme';
   const accentKey = 'savitra-roy-accent';
-  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
   const root = document.documentElement;
   const themeColor = document.querySelector('meta[name="theme-color"]');
   let toggle;
@@ -21,16 +20,16 @@
   function readAccent() {
     try {
       const saved = window.localStorage.getItem(accentKey);
-      return ['teal', 'violet', 'amber'].includes(saved) ? saved : 'teal';
+      return ['blue', 'teal', 'violet', 'amber'].includes(saved) ? saved : 'blue';
     } catch {
       return 'teal';
     }
   }
 
   function applyTheme() {
-    const theme = preference ?? (systemTheme.matches ? 'dark' : 'light');
+    const theme = preference ?? 'light';
     root.dataset.theme = theme;
-    themeColor.content = theme === 'dark' ? '#10161e' : '#f4f7f8';
+    themeColor.content = theme === 'dark' ? '#10161e' : '#f7faff';
 
     if (toggle) {
       const nextTheme = theme === 'dark' ? 'Light' : 'Dark';
@@ -48,7 +47,6 @@
 
   applyTheme();
   applyAccent();
-  systemTheme.addEventListener('change', applyTheme);
   window.addEventListener('storage', event => {
     if (event.key === storageKey || event.key === null) {
       preference = readPreference();

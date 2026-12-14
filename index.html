@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Savitra Roy, pre-doctoral fellow at IIT Bombay. Research on multimodal representation learning, predictive learning, and video understanding.">
-  <meta name="theme-color" content="#f4f7f8">
+  <meta name="theme-color" content="#f7faff">
   <title>Savitra Roy | Research</title>
   <script>
     if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       document.documentElement.classList.add('opening');
     }
   </script>
-  <script src="theme.js?v=3"></script>
+  <script src="theme.js?v=8"></script>
   <script src="portfolio.js?v=7" defer></script>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,12 +33,12 @@
       </div>
       <nav class="site-nav" aria-label="Main navigation" data-section-nav>
         <span class="nav-indicator" aria-hidden="true" hidden></span>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#publications">Publications</a>
-        <a href="#projects">Projects</a>
-        <a href="#news">News</a>
-        <a href="#resume">Résumé</a>
+        <a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a>
+        <a href="#about"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21Q4 14 12 14T20 21"/></svg>About</a>
+        <a href="#publications"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/></svg>Publications</a>
+        <a href="#projects"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5H9L12 8H22V20H2Z"/></svg>Projects</a>
+        <a href="#news"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4H17V20H4ZM17 9H21V20H17M8 9H13M8 14H13"/></svg>News</a>
+        <a href="#resume"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2H14L19 7V22H5ZM14 2V7H19M9 12H15M9 16H14"/></svg>Résumé</a>
       </nav>
       <div class="sidebar-footer">
         <div class="display-controls">
@@ -50,6 +50,7 @@
               <div class="appearance-row">
                 <span>Accent</span>
                 <div class="accent-options" role="group" aria-label="Accent color">
+                  <button type="button" data-accent-option="blue" aria-label="Astra blue" aria-pressed="false"></button>
                   <button type="button" data-accent-option="teal" aria-label="Teal" aria-pressed="false"></button>
                   <button type="button" data-accent-option="violet" aria-label="Violet" aria-pressed="false"></button>
                   <button type="button" data-accent-option="amber" aria-label="Amber" aria-pressed="false"></button>
@@ -70,6 +71,15 @@
     <main class="site-content" id="main" tabindex="-1">
       <section class="wrap view hero" id="home" aria-labelledby="name" data-view>
         <figure class="hero-figure">
+          <div class="orbit-frame">
+            <svg class="orbits" viewBox="-200 -200 400 400" aria-hidden="true" fill="none" stroke="currentColor">
+              <circle r="167" opacity=".28"/><circle r="181" stroke-dasharray="1 8.477" stroke-width="5" opacity=".42"/>
+              <g transform="rotate(-34)">
+                <ellipse rx="196" ry="136" opacity=".5"/>
+                <g class="satellite"><circle r="12" fill="currentColor" opacity=".14"/><circle r="5" fill="currentColor"/></g>
+              </g>
+              <path d="M-5 -181h10M0 -186v10M-5 181h10M0 176v10M-186 0h10M-181 -5v10M176 0h10M181 -5v10" stroke-width="2"/>
+            </svg>
           <div class="hero-image" data-sensor-image>
             <img src="sensor-views.webp" alt="Illustrated satellite views of farmland and a river, with optical color on the left and grayscale radar-style texture on the right." width="1200" height="800" fetchpriority="high">
             <div class="image-labels" aria-hidden="true"><span>Optical</span><span>Radar</span></div>
@@ -78,6 +88,7 @@
               <div class="sensor-layer sensor-radar"></div>
               <div class="sensor-divider"></div>
             </div>
+          </div>
           </div>
           <div class="sensor-control" hidden>
             <span aria-hidden="true">Optical</span>
@@ -88,10 +99,10 @@
         </figure>
         <div class="hero-copy">
           <h1 id="name">Savitra Roy</h1>
-          <p class="hero-lead">I study how models learn from different kinds of data.</p>
-          <p class="bio">At IIT Bombay, I work with Dr. Biplab Banerjee on anomaly detection in long-form video. I earned a B.E. in Mechanical Engineering with a minor in Data Science from BITS Pilani, Hyderabad Campus.</p>
+          <p class="hero-lead">I study how AI learns from <em>different sensors.</em></p>
+          <p class="bio">I’m a pre-doctoral fellow at IIT Bombay, where I work with Dr. Biplab Banerjee on anomaly detection in long-form video. I earned a B.E. in Mechanical Engineering with a minor in Data Science from BITS Pilani, Hyderabad Campus.</p>
           <div class="hero-links">
-            <a class="button" href="#publications">View publications</a>
+            <a class="button" href="#publications" aria-label="View publications">View publications</a>
             <a class="button button-outline" href="cv.html?v=70f422de">Read CV</a>
           </div>
         </div>
@@ -121,7 +132,12 @@
             <p class="eyebrow">IEEE GRSL · 2026 · Early Access</p>
             <h3>Does Supervisory Target Structure Matter for Multimodal Representation Learning?</h3>
             <p class="authors"><strong>S. Roy</strong>, M. Hasan, S. Chaudhuri, B. Banerjee</p>
-            <p>This study introduced Common–Residual Target (CRT) decomposition to supervise shared and sensor-specific information in paired radar and optical images. With TerraMind as the teacher, mean bidirectional retrieval F1@5 rose from 59.08% to 74.17% on BEN-14K.</p>
+            <p>This study introduced Common–Residual Target (CRT) decomposition to supervise shared and sensor-specific information in paired radar and optical images. With TerraMind as the teacher, CRT improved retrieval by 15.09 percentage points.</p>
+            <figure class="result">
+              <figcaption>Mean bidirectional retrieval F1@5 · BEN-14K</figcaption>
+              <div>Baseline <span style="--score:59.08%"></span><b>59.08%</b></div>
+              <div>CRT <span style="--score:74.17%"></span><b>74.17%</b></div>
+            </figure>
             <div class="paper-links"><a href="https://doi.org/10.1109/LGRS.2026.3754586">Paper (DOI)</a></div>
           </article>
           <article class="paper">
