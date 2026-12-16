@@ -19,6 +19,8 @@
   <meta property="og:description" content="Multimodal learning, remote sensing and video understanding at IIT Bombay.">
   <meta property="og:image" content="https://savitra-roy.github.io/bucktales.png">
   <script src="terrain.js?v=10" defer></script>
+  <link rel="stylesheet" href="game.css">
+  <script defer src="game.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,6 +43,7 @@
         <a href="#projects">Projects</a>
         <a href="#news">News</a>
         <a href="#resume">Résumé</a>
+        <a href="#game" hidden id="game-link">Play</a>
       </nav>
       <div class="sidebar-footer">
         <div class="display-controls">
@@ -132,7 +135,7 @@
             <h3>GeoDisaster</h3>
             <p class="authors">M. Hasan, A. Verma, <strong>S. Roy</strong>, H. Gunduboina, D. Jain, M. H. Khan, S. Chaudhuri, B. Banerjee</p>
             <p>GeoDisaster evaluates how agents use geospatial data to reason about disasters. A dataset construction pipeline supported a benchmark of 2,921 verified instances across 43 question types.</p>
-            <div class="paper-links"><a href="https://arxiv.org/abs/2606.17246">Paper (arXiv)</a></div>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2606.17246">Paper (arXiv)</a><a href="https://huggingface.co/datasets/vimageiitb/GeoDisaster" aria-label="GeoDisaster dataset on Hugging Face">Hugging Face dataset</a></div>
           </article>
           <article class="paper">
             <figure class="paper-figure">
@@ -143,7 +146,7 @@
             <h3>GeoMeld</h3>
             <p class="authors">M. Hasan, M. A. Hossain, <strong>S. Roy</strong>, S. Bhowmik, A. V. Patel, M. Singha, S. Chaudhuri, M. H. Khan, B. Banerjee</p>
             <p>GeoMeld provides about 2.5 million spatially aligned multimodal samples for remote-sensing research. Dataset preparation included cross-sensor alignment and geographic sampling.</p>
-            <div class="paper-links"><a href="https://arxiv.org/abs/2604.10591">Paper (arXiv)</a><a href="https://github.com/MaramAI/GeoMeld">Project repo</a></div>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2604.10591">Paper (arXiv)</a><a href="https://huggingface.co/datasets/vimageiitb/GeoMeld" aria-label="GeoMeld dataset on Hugging Face">Hugging Face dataset</a><a href="https://github.com/MaramAI/GeoMeld">Project repo</a></div>
           </article>
         </div>
       </section>
@@ -241,6 +244,37 @@
             </li>
           </ol>
         </div>
+      </section>
+      <section class="wrap view" id="game" aria-labelledby="game-title" data-view hidden>
+        <div class="game-head">
+          <div><p class="eyebrow">Neural networks &amp; attention</p><h2 id="game-title">Signal Hunt</h2></div>
+          <div><strong id="progress"></strong> <button class="control" id="restart">Restart</button></div>
+        </div>
+        <p id="mission"></p>
+        <div class="board">
+          <div class="console">
+            <h3>1. Focus the attention</h3>
+            <p>Raise the sliders for features in the target. Lower them to suppress distracting features.</p>
+            <div id="patches"></div>
+            <div id="queries"></div>
+            <p id="focus"></p>
+          </div>
+          <div class="console">
+            <h3>2. Train the network</h3>
+            <p>Each button teaches one labeled example. Watch how the connections change the prediction.</p>
+            <div id="examples"></div>
+            <svg id="network" viewBox="0 0 360 166" role="img" aria-label="Attention-weighted features feed three hidden neurons and three class predictions"></svg>
+            <p id="guess"></p>
+            <div class="game-actions"><button class="button" id="check">Check signal</button><button class="control" id="hint">Hint</button></div>
+            <p id="feedback" role="status"></p>
+          </div>
+        </div>
+        <details class="math"><summary>How does the model work?</summary>
+          <p>Each illustrated tile has three synthetic feature scores. The sliders form a query. Each tile’s scores form its key and value. Attention takes the dot product of the query and each key, divides by √3, then applies softmax. This turns the four scores into shares that sum to 100% before rounding.</p>
+          <p id="calculation"></p>
+          <p>The weighted average of the four tiles enters three fixed hidden neurons. Each subtracts half of the other two inputs and applies ReLU, which clips negative numbers to zero. The output layer starts with zero weights. Teaching a pure example updates those weights by one gradient descent step on cross-entropy loss. Blue or accent lines increase the score, orange lines decrease it. Thickness shows weight magnitude. Softmax turns the output scores into class probabilities.</p>
+          <p>The network remembers its training between rounds. These examples are synthetic and the probabilities are for gameplay only.</p>
+        </details>
       </section>
     </main>
     <footer class="foot"><span>© Savitra Roy</span><ul class="profile-links" aria-label="Profiles and contact">
