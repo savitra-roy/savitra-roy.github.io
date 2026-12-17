@@ -519,3 +519,17 @@ h3 { font-weight:600; }
 }
 .skip-link:not(:focus) { clip-path:inset(50%); }
 .paper-figure figcaption::after { content:"\2922"; float:right; color:var(--accent); font-size:1rem; }
+
+/* Point portrait */
+.portrait { position:relative; width:min(100%,36rem,65svh); margin:auto; aspect-ratio:1; }
+.portrait img,.portrait canvas { position:absolute; inset:0; width:100%; height:100%; }
+.portrait img { mask-image:linear-gradient(black 72%,transparent 98%); }
+.portrait-tools { display:flex; justify-content:center; gap:.6rem; margin-top:.6rem; }
+.portrait-tools button { background:var(--surface); }
+.mountains { position:relative; }
+@media(max-width:820px){
+  .hero:has(.portrait:not([hidden])) .hero-figure { grid-area:1/1; }
+  .hero:has(.portrait:not([hidden])) .hero-copy { grid-area:2/1; }
+  .portrait { width:min(68vw,19rem); }
+  .hero:has(.portrait:not([hidden])) { gap:1.25rem; padding-top:1rem; }
+}
