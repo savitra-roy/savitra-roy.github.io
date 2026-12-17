@@ -6,118 +6,113 @@
   const toggle = document.querySelector('#landscape');
   const still = document.querySelector('#still');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let dirty=true;
-  let paused = reduce.matches, visible = false, start, frame, last = 0;
-  const pointer = {x:0,y:0};
   const ctx = canvas.getContext('2d');
-  const colors = new Map();
-  const size = innerWidth < 620 ? 160 : 224;
-  const smooth = v => {
-    v = Math.max(0,Math.min(1,v));
-    return v*v*(3-2*v);
-  };
-  function sample() {
-    const off = document.createElement('canvas');
-    off.width = off.height = size;
-    const c = off.getContext('2d');
-    c.drawImage(photo,0,0,size,size);
-    const data = c.getImageData(0,0,size,size).data;
-    // Bucket samples by color to keep paint state changes inexpensive.
-    for(let y=0;y<size;y++) for(let x=0;x<size;x++){
-      const k = 4*(y*size+x);
-      const fade = smooth((1-y/size)*4);
-      if(Math.random()>=data[k+3]/255*fade) continue;
-      const color = 'rgb('+[0,1,2].map(i=>Math.round(data[k+i]/16)*16).join(',')+')';
-      if(!colors.has(color)) colors.set(color,[]);
-      const a = Math.random()*Math.PI*2;
-      const r = Math.sqrt(Math.random())*.5;
-      colors.get(color).push({
-        x:(x+Math.random()*.8)/size-.5, y:(y+Math.random()*.8)/size-.5,
-        u:r*Math.cos(a), v:r*Math.sin(a), depth:Math.random()-.5,
-        width:(.62+Math.random()*.62)/size
-      });
+  let paused=reduce.matches, visible=false, frame, last=0, time=0;
+  const dots=[];
+  const cursor={x:0,y:0};
+  let dx=0,dy=0;
+  const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+  const mix=(a,b,t)=>a+(b-a)*t;
+  const tau=2*Math.PI;
+
+  function sample(){
+    const source=document.createElement('canvas');
+    const n=source.width=source.height=360;
+    const c=source.getContext('2d');
+    c.drawImage(photo,0,0,n,n);
+    const data=c.getImageData(0,0,n,n).data;
+    // Sample only opaque portrait pixels, feathering the lower shoulders.
+    const cells=Array.from({length:118*118},(_,i)=>i);
+    while(cells.length && dots.length<6500){
+      const j=Math.floor(Math.random()*cells.length);
+      const cell=cells[j];
+      cells[j]=cells[cells.length-1];
+      cells.pop();
+      const x=(cell%118+Math.random())/118,y=(Math.floor(cell/118)+Math.random())/118;
+      const k=4*(Math.floor(y*n)*n+Math.floor(x*n));
+      const lum=(.3*data[k]+.59*data[k+1]+.11*data[k+2])/255;
+      if(Math.random()>=data[k+3]/255*smooth((1-y)*4))continue;
+      const color=[0,1,2].map(j=>Math.min(255,Math.round(mix(lum*255,data[k+j],.82)+10)));
+      const angle=tau*Math.random(), z=Math.random()*2-1;
+      const radius=Math.sqrt(1-z*z)*Math.cbrt(Math.random());
+      dots.push({x:x-.5,y:y-.5,lum,color,phase:Math.random()*tau,
+        u:radius*Math.cos(angle),v:radius*Math.sin(angle),z});
     }
   }
-  function draw(now){
+
+  function paint(now){
     frame=0;
-    if(!visible || paused || box.hidden || !colors.size) return;
-    if(!document.documentElement.classList.contains('portfolio-ready')){
-      frame=requestAnimationFrame(draw);
-      return;
-    }
-    const w = Math.min(1152,Math.round(box.clientWidth*Math.min(devicePixelRatio,2)));
-    if(!w) return;
-    if(canvas.width!==w) { canvas.width=canvas.height=w; dirty=true; }
-    start ??= now;
-    const t = ((now-start)/1000)%16;
-    const phase = smooth(t/2.4)*smooth((16-t)/1.9);
-    const moving=phase<1;
-    if(now-last < (moving?32:65)){
-      frame=requestAnimationFrame(draw);
-      return;
-    }
-    if(!moving && !dirty){
-      frame=requestAnimationFrame(draw);
-      return;
-    }
-    dirty=moving;
+    if(!visible || box.hidden || !dots.length)return;
+    if(!paused)frame=requestAnimationFrame(paint);
+    if(!paused && (!document.documentElement.classList.contains('portfolio-ready') || now-last<40))return;
+    const w=box.clientWidth;
+    if(!w)return;
+    if(!paused && last)time+=Math.min(100,now-last);
     last=now;
-    canvas.hidden=false;
-    photo.style.opacity=String(.56*smooth((phase-.9)*10));
+    const pixels=Math.round(w*Math.min(2,devicePixelRatio));
+    if(canvas.width!==pixels)canvas.width=canvas.height=pixels;
+    ctx.setTransform(pixels/w,0,0,pixels/w,0,0);
     ctx.clearRect(0,0,w,w);
-    const swirl = (1-phase)*2.8;
-    const sin = Math.sin(swirl), cos = Math.cos(swirl);
-    const px=pointer.x*.023, py=pointer.y*.022;
+    const t=time%15600;
+    const form=paused?1:smooth((t-1600)/3400)*smooth((15600-t)/2400);
     const dark=document.documentElement.dataset.theme==='dark';
-    ctx.globalAlpha=.42+phase*.5;
-    for(const [color,group] of colors){
-      ctx.fillStyle=phase<.33?(dark?'#9fbfff':'#4162ba'):color;
-      for(const p of group){
-        const blend = smooth(phase*1.25-.25*(p.depth+.5));
-        const dust = 1-blend;
-        const x = blend*(p.x+px*p.depth)+dust*(cos*p.u-sin*p.v);
-        const y = blend*(p.y+py*p.depth)+dust*(sin*p.u+cos*p.v);
-        const d = w*p.width*(.55+.45*blend);
-        ctx.fillRect((x+.5)*w,(y+.5)*w,d,d);
-      }
+    const dust=dark?[236,231,223]:[65,84,114];
+    const accent=dark?[198,242,78]:[39,86,204];
+    dx+=.12*(cursor.x-dx);dy+=.12*(cursor.y-dy);
+    const rotation=time*.00016+dx*.8;
+    const cos=Math.cos(rotation),sin=Math.sin(rotation);
+    const breath=.91+.02*Math.cos(time*.0009);
+    const scale=w/405;
+    for(const [i,p] of dots.entries()){
+      const depth=p.z*cos+p.u*sin;
+      const spread=.42/(1+.34*depth);
+      const cloudX=(p.u*cos-p.z*sin)*spread;
+      const cloudY=(p.v-dy*depth*.35)*spread;
+      const shimmer=p.phase+time*.0015;
+      const faceX=p.x*breath+dx*.048*(p.lum-.5)+.002*Math.cos(shimmer);
+      const faceY=p.y*breath+dy*.048*(p.lum-.5)+.002*Math.sin(shimmer);
+      const x=w*(.5+mix(cloudX,faceX,form));
+      const y=w*(.5+mix(cloudY,faceY,form));
+      const from=i%14===0?accent:dust;
+      const rgb=from.map((v,j)=>Math.round(mix(v,p.color[j]+(dark?22*(1-p.lum):0),form)));
+      ctx.fillStyle='rgb('+rgb.join(',')+')';
+      ctx.globalAlpha=mix(.36+.24*depth,.5+.45*p.lum,form);
+      const radius=mix(1.24+.73*depth,.75+1.2*(dark?p.lum:1-p.lum),form);
+      ctx.beginPath();
+      ctx.arc(x,y,radius*scale,0,tau);
+      ctx.fill();
     }
-    frame=requestAnimationFrame(draw);
+    canvas.hidden=false;
+    photo.style.opacity='0';
   }
   function refresh(){
     cancelAnimationFrame(frame);
-    dirty=true;
-    start=undefined;
-    photo.style.opacity=paused?'1':'0';
-    canvas.hidden=true;
-    still.textContent=paused?'Animate portrait':'Still photo';
-    if(!paused && visible)frame=requestAnimationFrame(draw);
+    last=0;
+    still.textContent=paused?'Animate portrait':'Pause motion';
+    if(visible)frame=requestAnimationFrame(paint);
   }
   toggle.hidden=mountains.querySelector('.relief').hidden;
   toggle.onclick=()=>{
     box.hidden=!box.hidden;
     mountains.hidden=!box.hidden;
-    still.hidden=box.hidden || !colors.size;
+    still.hidden=box.hidden || !dots.length;
     toggle.textContent=box.hidden?'View portrait':'View terrain';
-    if(colors.size)refresh();
+    refresh();
   };
-  if(!ctx || location.protocol==='file:' || !window.IntersectionObserver) return;
+  if(!ctx || !window.IntersectionObserver)return;
   photo.decode().then(()=>{
     sample();
     still.hidden=box.hidden;
     still.onclick=()=>{paused=!paused;refresh()};
     reduce.addEventListener('change',()=>{paused=reduce.matches;refresh()});
     box.onpointermove=e=>{
-      dirty=true;
       const b=box.getBoundingClientRect();
-      pointer.x=(e.clientX-b.left)/b.width-.5;
-      pointer.y=(e.clientY-b.top)/b.height-.5;
+      cursor.x=(e.clientX-b.left)/b.width-.5;
+      cursor.y=(e.clientY-b.top)/b.height-.5;
     };
-    box.onpointerleave=()=>{dirty=true;pointer.x=pointer.y=0};
-    new IntersectionObserver(([entry])=>{
-      visible=entry.isIntersecting;
-      refresh();
-    }).observe(box);
-    refresh();
-  }).catch(()=>{photo.style.opacity='1'});
+    box.onpointerleave=()=>{cursor.x=cursor.y=0};
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(box);
+    new ResizeObserver(refresh).observe(box);
+    new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  }).catch(()=>{still.hidden=true});
 })();
-
