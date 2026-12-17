@@ -44,80 +44,6 @@
     else window.scrollTo(0, 0);
   }
 
-  // Animated ridgelines echo the terrain on the landing page.
-  function animateOpeningMap() {
-    const canvas = document.querySelector('.loader-canvas');
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return () => {};
-    const start = performance.now();
-    let frame;
-    function draw(now) {
-      const t = Math.min(1, (now-start)/1450);
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      canvas.width = w*2;
-      canvas.height = h*2;
-      ctx.scale(2,2);
-      for (let j=0;j<58;j++) {
-        const v=j/58;
-        ctx.beginPath();
-        for(let i=0;i<=300;i++) {
-          const u=i/300;
-          const phase=Math.max(0,Math.min(1,t*2-u*.65-v*.35));
-          const crest=Math.exp(-12*(u-.56+.17*v)**2);
-          const ridge=.32+.09*Math.sin(23*u+4*v)+.045*Math.sin(55*u-8*v+t)+.024*Math.sin(139*u+5*v);
-          ctx.lineTo(u*w,h*(.54+v*.48-crest*ridge*(1-(1-phase)**3)));
-        }
-        ctx.strokeStyle=j===16?'#ff784b':'rgba(146,195,255,'+(.8-.6*v)+')';
-        ctx.stroke();
-      }
-      if(t<1) frame=requestAnimationFrame(draw);
-    }
-    frame=requestAnimationFrame(draw);
-    return ()=>cancelAnimationFrame(frame);
-  }
-
-  function startEntrance() {
-    if (!root.classList.contains('opening')) {
-      root.classList.add('portfolio-ready');
-      return;
-    }
-
-    const started = performance.now();
-    const stopMap = animateOpeningMap();
-    let readyTimer;
-    let exitTimer;
-    const deadline = window.setTimeout(beginReveal, 2350);
-
-    function finishOpening() {
-      window.clearTimeout(deadline);
-      window.clearTimeout(readyTimer);
-      window.clearTimeout(exitTimer);
-      stopMap();
-      window.removeEventListener('load', onLoad);
-      window.removeEventListener('focusin', finishOpening);
-      root.classList.remove('opening', 'opening-exit');
-      root.classList.add('portfolio-ready');
-    }
-
-    function beginReveal() {
-      window.clearTimeout(deadline);
-      window.clearTimeout(readyTimer);
-      stopMap();
-      window.removeEventListener('load', onLoad);
-      root.classList.add('opening-exit', 'portfolio-ready');
-      exitTimer = window.setTimeout(finishOpening, 570);
-    }
-
-    function onLoad() {
-      const remaining = Math.max(0, 1650 - (performance.now() - started));
-      readyTimer = window.setTimeout(beginReveal, remaining);
-    }
-
-    window.addEventListener('focusin', finishOpening, { once: true });
-    if (document.readyState === 'complete') onLoad();
-    else window.addEventListener('load', onLoad, { once: true });
-  }
-
   const viewer = document.querySelector('.viewer');
   if (viewer?.showModal) {
     document.querySelectorAll('.project-photo > a, .paper-figure > a').forEach(link=>{
@@ -137,8 +63,7 @@
   showLocation({ scroll: !!window.location.hash });
   indicator.hidden = false;
   new ResizeObserver(positionIndicator).observe(nav);
-  if (reader) root.classList.remove('opening');
-  startEntrance();
+  root.classList.add('portfolio-ready');
   const appearance = document.querySelector('.appearance');
   document.addEventListener('click', event => {
     if (!appearance.contains(event.target)) appearance.open = false;

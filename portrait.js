@@ -7,7 +7,7 @@
   const still = document.querySelector('#still');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const ctx = canvas.getContext('2d');
-  let paused=reduce.matches, visible=false, frame, last=0, time=0;
+  let paused=reduce.matches, visible=false, frame, last=0, time=5000;
   const dots=[];
   const cursor={x:0,y:0};
   let dx=0,dy=0;
@@ -19,16 +19,22 @@
     const source=document.createElement('canvas');
     const n=source.width=source.height=360;
     const c=source.getContext('2d');
-    c.drawImage(photo,0,0,n,n);
+    // Sample only the head and suit from the supplied photograph.
+    c.save();
+    c.scale(n/536,n/536);
+    c.translate(-73,12);
+    c.clip(new Path2D('M218 175 Q203 82 257 46 Q276 19 319 8 Q369 -10 397 28 Q473 65 458 193 Q479 212 450 266 L425 308 L584 368 Q618 389 623 530 H39 L46 384 Q93 340 248 315 L230 283 Q202 242 218 203 Z'));
+    c.drawImage(photo,0,0,670,702);
+    c.restore();
     const data=c.getImageData(0,0,n,n).data;
     // Sample only opaque portrait pixels, feathering the lower shoulders.
-    const cells=Array.from({length:118*118},(_,i)=>i);
+    const cells=Array.from({length:137*137},(_,i)=>i);
     while(cells.length && dots.length<6500){
       const j=Math.floor(Math.random()*cells.length);
       const cell=cells[j];
       cells[j]=cells[cells.length-1];
       cells.pop();
-      const x=(cell%118+Math.random())/118,y=(Math.floor(cell/118)+Math.random())/118;
+      const x=(cell%137+Math.random())/137,y=(Math.floor(cell/137)+Math.random())/137;
       const k=4*(Math.floor(y*n)*n+Math.floor(x*n));
       const lum=(.3*data[k]+.59*data[k+1]+.11*data[k+2])/255;
       if(Math.random()>=data[k+3]/255*smooth((1-y)*4))continue;
