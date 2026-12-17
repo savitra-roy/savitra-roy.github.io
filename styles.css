@@ -455,11 +455,4 @@ h3 { font-weight:600; }
   .hero:has(.portrait:not([hidden])) { gap:1.25rem; padding-top:1rem; }
 }
 
-.portrait img { object-fit:cover; clip-path:ellipse(46% 51% at 51% 50%); }
-@media (prefers-reduced-motion:no-preference) {
-  .site-shell { animation:page-focus 1.05s cubic-bezier(.32,0,.23,1); }
-}
-@keyframes page-focus {
-  from { filter:blur(14px); opacity:.65; }
-  to { filter:blur(0); opacity:1; }
-}
+.portrait canvas { opacity:.86; }

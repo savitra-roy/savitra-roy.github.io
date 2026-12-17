@@ -17,28 +17,22 @@
 
   function sample(){
     const source=document.createElement('canvas');
-    const n=source.width=source.height=360;
+    const n=source.width=source.height=48;
     const c=source.getContext('2d');
-    // Sample only the head and suit from the supplied photograph.
-    c.save();
-    c.scale(n/536,n/536);
-    c.translate(-73,12);
-    c.clip(new Path2D('M218 175 Q203 82 257 46 Q276 19 319 8 Q369 -10 397 28 Q473 65 458 193 Q479 212 450 266 L425 308 L584 368 Q618 389 623 530 H39 L46 384 Q93 340 248 315 L230 283 Q202 242 218 203 Z'));
-    c.drawImage(photo,0,0,670,702);
-    c.restore();
+    c.drawImage(photo,0,0,n,n);
     const data=c.getImageData(0,0,n,n).data;
     // Sample only opaque portrait pixels, feathering the lower shoulders.
-    const cells=Array.from({length:137*137},(_,i)=>i);
-    while(cells.length && dots.length<6500){
+    const cells=Array.from({length:105*105},(_,i)=>i);
+    while(cells.length && dots.length<4400){
       const j=Math.floor(Math.random()*cells.length);
       const cell=cells[j];
       cells[j]=cells[cells.length-1];
       cells.pop();
-      const x=(cell%137+Math.random())/137,y=(Math.floor(cell/137)+Math.random())/137;
+      const x=(cell%105+Math.random())/105,y=(Math.floor(cell/105)+Math.random())/105;
       const k=4*(Math.floor(y*n)*n+Math.floor(x*n));
       const lum=(.3*data[k]+.59*data[k+1]+.11*data[k+2])/255;
       if(Math.random()>=data[k+3]/255*smooth((1-y)*4))continue;
-      const color=[0,1,2].map(j=>Math.min(255,Math.round(mix(lum*255,data[k+j],.82)+10)));
+      const color=[0,1,2].map(j=>Math.min(255,Math.round(mix(lum*255,data[k+j],.52)+10)));
       const angle=tau*Math.random(), z=Math.random()*2-1;
       const radius=Math.sqrt(1-z*z)*Math.cbrt(Math.random());
       dots.push({x:x-.5,y:y-.5,lum,color,phase:Math.random()*tau,
